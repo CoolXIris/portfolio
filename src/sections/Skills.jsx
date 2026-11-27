@@ -1,31 +1,39 @@
 import { motion } from "framer-motion";
 import { Code2, Database, Palette, BriefcaseBusiness } from "lucide-react";
 import SectionBackground from "../components/SectionBackground";
+import { useSite } from "../context/SiteContext";
 
 const skillGroups = [
   {
     number: "01",
-    title: "Development",
+    title: { en: "Development", id: "Pengembangan" },
     icon: Code2,
-    description:
-      "Building responsive websites and practical information systems.",
+    description: {
+      en: "Building responsive websites, mobile apps, and practical information systems.",
+      id: "Membangun website responsif, aplikasi mobile, dan sistem informasi yang praktis.",
+    },
     skills: [
       "HTML",
       "CSS",
       "JavaScript",
       "PHP",
+      "Laravel",
       "CodeIgniter",
       "React",
+      "Kotlin",
       "Tailwind CSS",
       "MySQL",
+      "Git",
     ],
   },
   {
     number: "02",
-    title: "Data",
+    title: { en: "Data & AI", id: "Data & AI" },
     icon: Database,
-    description:
-      "Exploring data through analysis, processing, and machine learning.",
+    description: {
+      en: "Exploring data through analysis, processing, machine learning, and AI integration.",
+      id: "Mengolah data melalui analisis, machine learning, dan integrasi AI.",
+    },
     skills: [
       "Python",
       "Pandas",
@@ -33,14 +41,17 @@ const skillGroups = [
       "Scikit-learn",
       "Data Analysis",
       "Machine Learning",
+      "Gemini API",
     ],
   },
   {
     number: "03",
-    title: "Design",
+    title: { en: "Design", id: "Desain" },
     icon: Palette,
-    description:
-      "Creating visual content and digital media with a focus on communication.",
+    description: {
+      en: "Creating visual content and digital media with a focus on communication.",
+      id: "Membuat konten visual dan media digital dengan fokus pada komunikasi.",
+    },
     skills: [
       "Adobe Photoshop",
       "Adobe Illustrator",
@@ -52,10 +63,12 @@ const skillGroups = [
   },
   {
     number: "04",
-    title: "Professional",
+    title: { en: "Professional", id: "Profesional" },
     icon: BriefcaseBusiness,
-    description:
-      "Supporting projects through communication, organization, and problem solving.",
+    description: {
+      en: "Supporting projects through communication, organization, and problem solving.",
+      id: "Mendukung proyek melalui komunikasi, organisasi, dan pemecahan masalah.",
+    },
     skills: [
       "IT Support",
       "Customer Service",
@@ -70,13 +83,15 @@ const skillGroups = [
 ];
 
 function Skills() {
+  const { t, language } = useSite();
+
   return (
     <section
       id="skills"
-      className="theme-background theme-primary relative border-t border-zinc-900 py-24 sm:py-28 lg:py-32"
+      className="theme-background theme-primary relative border-t border-[var(--color-border)] py-24 sm:py-28 lg:py-32"
     >
       <SectionBackground variant="radial" />
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
@@ -85,25 +100,24 @@ function Skills() {
           transition={{ duration: 0.7 }}
           className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]"
         >
-          {/* Eyebrow */}
           <div>
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-violet-400">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-violet-500">
               <span className="h-px w-8 bg-gradient-to-r from-violet-500 to-cyan-400" />
-              Skills
+              {t.skills.eyebrow}
             </p>
           </div>
 
-          {/* Heading */}
           <div>
-            <h2 className="font-heading text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Tools I work
+            <h2 className="font-heading text-4xl font-bold leading-tight tracking-tight text-[var(--color-primary)] sm:text-5xl lg:text-6xl">
+              {t.skills.titleFirst}
               <br />
-              <span className="text-zinc-500">with.</span>
+              <span className="text-[var(--color-muted)]">
+                {t.skills.titleSecond}
+              </span>
             </h2>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-zinc-400 sm:text-lg">
-              A combination of technical, analytical, creative, and professional
-              skills that support the way I approach digital projects.
+            <p className="mt-6 max-w-2xl text-base leading-8 text-[var(--color-secondary)] sm:text-lg">
+              {t.skills.description}
             </p>
           </div>
         </motion.div>
@@ -119,46 +133,64 @@ function Skills() {
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.08,
+                transition={{ duration: 0.6, delay: index * 0.08 }}
+                className="spotlight-card group relative overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 transition-colors duration-300 hover:border-violet-500/40 sm:p-7"
+                onMouseMove={(event) => {
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  event.currentTarget.style.setProperty(
+                    "--mx",
+                    `${((event.clientX - rect.left) / rect.width) * 100}%`
+                  );
+                  event.currentTarget.style.setProperty(
+                    "--my",
+                    `${((event.clientY - rect.top) / rect.height) * 100}%`
+                  );
                 }}
-                className="group relative overflow-hidden rounded-2xl border border-zinc-800 bg-[#111118] p-6 sm:p-7"
               >
-                {/* Top */}
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-4">
-                    <span className="font-heading text-sm font-medium text-zinc-600">
-                      {group.number}
-                    </span>
+                <div className="relative z-10">
+                  {/* Top */}
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center gap-4">
+                      <span className="font-heading text-sm font-medium text-[var(--color-muted)]">
+                        {group.number}
+                      </span>
 
-                    <div className="h-px w-8 bg-zinc-800" />
+                      <div className="h-px w-8 bg-[var(--color-border)]" />
 
-                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-purple-300">
-                      {group.title}
-                    </span>
+                      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-500">
+                        {group.title[language]}
+                      </span>
+                    </div>
+
+                    <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-2.5 text-[var(--color-secondary)] transition-all duration-300 group-hover:rotate-6 group-hover:scale-110 group-hover:border-violet-500/30 group-hover:text-violet-400">
+                      <Icon size={19} strokeWidth={1.7} />
+                    </div>
                   </div>
 
-                  <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-2.5 text-zinc-400 transition-all duration-300 group-hover:border-violet-500/30 group-hover:text-violet-300">
-                    <Icon size={19} strokeWidth={1.7} />
+                  {/* Description */}
+                  <p className="mt-8 max-w-lg text-sm leading-6 text-[var(--color-muted)]">
+                    {group.description[language]}
+                  </p>
+
+                  {/* Skills */}
+                  <div className="mt-7 flex flex-wrap gap-2">
+                    {group.skills.map((skill, skillIndex) => (
+                      <motion.span
+                        key={skill}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: 0.35,
+                          delay: 0.15 + skillIndex * 0.04,
+                        }}
+                        whileHover={{ y: -2 }}
+                        className="rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] px-3 py-2 text-xs font-medium text-[var(--color-secondary)] transition-colors duration-300 hover:border-violet-500/40 hover:bg-violet-500/5 hover:text-violet-400"
+                      >
+                        {skill}
+                      </motion.span>
+                    ))}
                   </div>
-                </div>
-
-                {/* Description */}
-                <p className="mt-8 max-w-lg text-sm leading-6 text-zinc-500">
-                  {group.description}
-                </p>
-
-                {/* Skills */}
-                <div className="mt-7 flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-lg border border-zinc-800 bg-[#0A0A0F] px-3 py-2 text-xs font-medium text-zinc-300 transition-all duration-300 hover:border-violet-500/30 hover:bg-violet-500/5 hover:text-violet-200"
-                    >
-                      {skill}
-                    </span>
-                  ))}
                 </div>
 
                 {/* Bottom Accent */}

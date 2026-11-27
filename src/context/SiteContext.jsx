@@ -23,6 +23,16 @@ const translations = {
         "I'm Muhammad Nur Syahputra — an Informatics Management professional focused on web development, technology, data, and digital content.",
       viewWork: "View My Work",
       downloadCv: "Download CV",
+      roles: ["Web Developer", "Data Enthusiast", "Creative Technologist"],
+      statsProjects: "Projects Built",
+      statsTech: "Technologies",
+      statsGpa: "GPA",
+      scroll: "Scroll to explore",
+      focus: "Focus",
+      focusValue: "Web & Data",
+      basedIn: "Based in",
+      basedInValue: "Indonesia",
+      tagline: "Technology × Creativity",
     },
 
     about: {
@@ -51,6 +61,18 @@ const translations = {
         "A selection of digital products, information systems, data applications, and creative projects.",
       viewDetails: "View Details",
       closeDetails: "Close Details",
+      filters: {
+        all: "All",
+        web: "Web Apps",
+        data: "Data & ML",
+        desktop: "Desktop & Bots",
+        mobile: "Mobile",
+        creative: "Creative",
+      },
+      users: "Users",
+      features: "Features",
+      explore: "Click a project to explore",
+      selected: "Selected Projects",
     },
 
     experience: {
@@ -90,6 +112,9 @@ const translations = {
         "Have a project, opportunity, or collaboration in mind? I'm always open to discussing ideas and new opportunities.",
       emailMe: "Email Me",
       downloadCv: "Download CV",
+      copy: "Copy email",
+      copied: "Copied!",
+      availability: "Open to opportunities",
     },
 
     footer: {
@@ -119,6 +144,16 @@ const translations = {
         "Saya Muhammad Nur Syahputra — profesional Manajemen Informatika yang berfokus pada pengembangan web, teknologi, data, dan konten digital.",
       viewWork: "Lihat Proyek",
       downloadCv: "Unduh CV",
+      roles: ["Pengembang Web", "Pegiat Data", "Kreator Digital"],
+      statsProjects: "Proyek Dibangun",
+      statsTech: "Teknologi",
+      statsGpa: "IPK",
+      scroll: "Gulir untuk menjelajah",
+      focus: "Fokus",
+      focusValue: "Web & Data",
+      basedIn: "Berbasis di",
+      basedInValue: "Indonesia",
+      tagline: "Teknologi × Kreativitas",
     },
 
     about: {
@@ -147,6 +182,18 @@ const translations = {
         "Kumpulan produk digital, sistem informasi, aplikasi data, dan proyek kreatif yang pernah saya kerjakan.",
       viewDetails: "Lihat Detail",
       closeDetails: "Tutup Detail",
+      filters: {
+        all: "Semua",
+        web: "Aplikasi Web",
+        data: "Data & ML",
+        desktop: "Desktop & Bot",
+        mobile: "Mobile",
+        creative: "Kreatif",
+      },
+      users: "Pengguna",
+      features: "Fitur",
+      explore: "Klik proyek untuk menjelajah",
+      selected: "Proyek Pilihan",
     },
 
     experience: {
@@ -186,6 +233,9 @@ const translations = {
         "Memiliki proyek, peluang, atau ide kolaborasi? Saya terbuka untuk berdiskusi mengenai berbagai kesempatan baru.",
       emailMe: "Kirim Email",
       downloadCv: "Unduh CV",
+      copy: "Salin email",
+      copied: "Tersalin!",
+      availability: "Terbuka untuk peluang",
     },
 
     footer: {
