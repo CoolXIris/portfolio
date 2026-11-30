@@ -15,6 +15,8 @@ const items = [
   "After Effects",
   "Illustrator",
   "Git",
+  "Exe",
+  "Vibe Coding"
 ];
 
 function Marquee() {

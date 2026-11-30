@@ -73,6 +73,8 @@ const translations = {
       features: "Features",
       explore: "Click a project to explore",
       selected: "Selected Projects",
+      magnifyHint: "Hover to inspect · click 3× to magnify",
+      noPreviews: "No preview signals loaded",
     },
 
     experience: {
@@ -194,6 +196,8 @@ const translations = {
       features: "Fitur",
       explore: "Klik proyek untuk menjelajah",
       selected: "Proyek Pilihan",
+      magnifyHint: "Hover untuk inspeksi · klik 3× untuk memperbesar",
+      noPreviews: "Belum ada sinyal preview dimuat",
     },
 
     experience: {

@@ -384,6 +384,59 @@ button:focus-visible {
   animation: blink-caret 0.9s step-end infinite;
 }
 
+/* Jarvis HUD */
+
+.holo-frame {
+  transition: border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.holo-frame:hover {
+  border-color: rgba(167, 139, 250, 0.7);
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.35);
+}
+
+.holo-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(167, 139, 250, 0.45);
+  transition: border-color 300ms ease, filter 300ms ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.holo-frame:hover .holo-corner {
+  border-color: #c4b5fd;
+  filter: drop-shadow(0 0 6px rgba(196, 181, 253, 0.9));
+}
+
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 252;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 12 240;
+  animation: dash-flow 4s linear infinite;
+}
+
+@keyframes scan-y {
+  0% {
+    top: -12%;
+  }
+  100% {
+    top: 112%;
+  }
+}
+
+.animate-scan-y {
+  animation: scan-y 7s linear infinite;
+}
+
 /* Spotlight card (mouse-follow glow) */
 
 .spotlight-card {
@@ -422,7 +475,9 @@ button:focus-visible {
   .animate-spin-slow,
   .animate-bounce-soft,
   .animate-shimmer,
-  .animate-caret {
+  .animate-caret,
+  .animate-dash-flow,
+  .animate-scan-y {
     animation: none;
   }
 
